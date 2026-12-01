@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- The profile banner. build.sh screenshots this page twice, as ?theme=day and ?theme=dusk.
+     The artwork is the footer band from jacquesthibodeau.com; the type and colours are the site's. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Banner</title>
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; font-weight: 600;
+    src: url("fonts/bricolage-grotesque-600-normal-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500;
+    src: url("fonts/plus-jakarta-sans-500-normal-latin.woff2") format("woff2"); }
+  html, body { margin: 0; background: transparent; }
+  .banner {
+    --ink: oklch(0.236 0.012 156.221);
+    --accent: oklch(0.372 0.098 151.5);
+    --art: url("art/day.webp");
+    position: relative; width: 1536px; height: 680px; overflow: hidden;
+    border-radius: 28px;
+    background: var(--art) center bottom / 1536px auto no-repeat;
+  }
+  .banner[data-theme="dusk"] {
+    --ink: oklch(0.928 0.006 95);
+    --accent: oklch(0.7303 0.0766 151.5);
+    --art: url("art/dusk.webp");
+  }
+  .text { position: absolute; left: 84px; top: 68px; }
+  h1 { margin: 0; font: 600 96px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.025em;
+    color: var(--ink); }
+  p { margin: 26px 0 0 4px; font: 500 27px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.01em;
+    color: var(--accent); }
+</style>
+<div class="banner">
+  <div class="text">
+    <h1>Jacques Thibodeau</h1>
+    <p>AI alignment research, from Montreal</p>
+  </div>
+</div>
+<script>
+  const theme = new URLSearchParams(location.search).get("theme");
+  if (theme) document.querySelector(".banner").dataset.theme = theme;
+</script>
+</html>

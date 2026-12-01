@@ -1,0 +1,40 @@
+name: Update writing
+
+# Keeps the Writing section of README.md in step with the blog's RSS feed.
+# The blog publishes on a daily run at 07:23 UTC, so this runs an hour after it.
+on:
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-writing.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-writing
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test the updater
+        run: python3 -m unittest discover -s scripts -p "test_*.py"
+      - name: Rewrite the writing section
+        run: python3 scripts/update_writing.py
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update writing from the blog feed" -- README.md
+          git push
