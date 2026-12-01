@@ -14,16 +14,16 @@
     --ink: oklch(0.236 0.012 156.221);
     --accent: oklch(0.372 0.098 151.5);
     --art: url("art/day.webp");
-    position: relative; width: 1536px; height: 680px; overflow: hidden;
+    position: relative; width: 1536px; height: 480px; overflow: hidden;
     border-radius: 28px;
-    background: var(--art) center bottom / 1536px auto no-repeat;
+    background: var(--art) center -365px / 1536px auto no-repeat;
   }
   .banner[data-theme="dusk"] {
     --ink: oklch(0.928 0.006 95);
     --accent: oklch(0.7303 0.0766 151.5);
     --art: url("art/dusk.webp");
   }
-  .text { position: absolute; left: 84px; top: 68px; }
+  .text { position: absolute; left: 84px; top: 60px; }
   h1 { margin: 0; font: 600 96px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.025em;
     color: var(--ink); }
   p { margin: 26px 0 0 4px; font: 500 27px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.01em;
@@ -32,7 +32,7 @@
 <div class="banner">
   <div class="text">
     <h1>Jacques Thibodeau</h1>
-    <p>AI alignment research, from Montreal</p>
+    <p>AI alignment research</p>
   </div>
 </div>
 <script>

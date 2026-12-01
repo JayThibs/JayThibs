@@ -29,26 +29,23 @@ FEED = (
 class UpdateWritingTest(unittest.TestCase):
     def test_parse_sorts_newest_first_and_skips_bad_items(self):
         posts = parse_feed(FEED)
-        self.assertEqual([p.slug for p in posts], ["newest", "second", "third", "fourth", "older"])
+        self.assertEqual([p.title for p in posts], ["Newest & [best]", "Second", "Third", "Fourth", "Older"])
         self.assertEqual(posts[0].date, "Nov 30, 2026")
         self.assertEqual(posts[3].date, "Nov 9, 2026")
 
-    def test_render_makes_cards_then_a_list(self):
-        block = render(parse_feed(FEED))
-        self.assertEqual(block.count("<img "), 4)
-        self.assertIn('src="https://jacquesthibodeau.com/og/newest/image.png"', block)
-        self.assertIn('alt="Newest &amp; [best] (Nov 30, 2026)"', block)
-        self.assertEqual(block.count("<br>"), 1)
-        self.assertIn("- [Older](https://jacquesthibodeau.com/older/) <sub>Jan 9, 2026</sub>", block)
+    def test_render_lists_the_newest_five(self):
+        posts = parse_feed(FEED) + [Post("Sixth", "https://jacquesthibodeau.com/sixth/", "Jan 1, 2026")]
+        lines = render(posts).splitlines()
+        self.assertEqual(len(lines), 5)
+        self.assertEqual(
+            lines[0],
+            "- [Newest &amp; \\[best\\]](https://jacquesthibodeau.com/newest/) <sub>Nov 30, 2026</sub>",
+        )
+        self.assertNotIn("Sixth", lines[-1])
 
-    def test_list_titles_escape_markdown_brackets(self):
-        posts = [Post(f"T{i}", f"https://jacquesthibodeau.com/t{i}/", "Jan 1, 2026") for i in range(4)]
-        posts.append(Post("A [bracket] & more", "https://jacquesthibodeau.com/b/", "Jan 1, 2026"))
-        self.assertIn("- [A \\[bracket\\] &amp; more](https://jacquesthibodeau.com/b/)", render(posts))
-
-    def test_render_refuses_a_short_feed(self):
+    def test_render_refuses_an_empty_feed(self):
         with self.assertRaises(ValueError):
-            render(parse_feed(FEED)[:3])
+            render([])
 
     def test_replace_section_touches_only_the_block(self):
         readme = f"top\n{START}\nold\n{END}\nbottom\n"

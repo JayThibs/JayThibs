@@ -7,7 +7,7 @@ chrome=${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}
 tmp=$(mktemp -d)
 for theme in day dusk; do
   "$chrome" --headless=new --disable-gpu --hide-scrollbars \
-    --default-background-color=00000000 --window-size=1536,680 \
+    --default-background-color=00000000 --window-size=1536,480 \
     --virtual-time-budget=3000 --screenshot="$tmp/$theme.png" \
     "file://$here/banner.html?theme=$theme" >/dev/null 2>&1
   cwebp -quiet -q 86 -alpha_q 100 "$tmp/$theme.png" -o "$here/../assets/banner-$theme.webp"

@@ -1,8 +1,7 @@
 """Rewrite the writing section of README.md from the blog's RSS feed.
 
-The newest posts become cover cards, using the share image the site already makes for
-each post, and the next few become a dated list. Only the text between the two markers
-in README.md changes. Standard library only, so the workflow needs no install step.
+The newest posts become a dated list. Only the text between the two markers in README.md
+changes. Standard library only, so the workflow needs no install step.
 """
 
 from __future__ import annotations
@@ -14,14 +13,12 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import urlparse
 
 FEED_URL = "https://jacquesthibodeau.com/rss/"
 SITE = "https://jacquesthibodeau.com"
 START = "<!-- writing:start -->"
 END = "<!-- writing:end -->"
-CARDS = 4
-LISTED = 6
+LISTED = 5
 
 
 @dataclass(frozen=True)
@@ -30,13 +27,6 @@ class Post:
     url: str
     date: str
 
-    @property
-    def slug(self) -> str:
-        return urlparse(self.url).path.strip("/")
-
-    @property
-    def card(self) -> str:
-        return f"{SITE}/og/{self.slug}/image.png"
 
 
 def parse_feed(xml_text: str) -> list[Post]:
@@ -55,21 +45,12 @@ def parse_feed(xml_text: str) -> list[Post]:
 
 def render(posts: list[Post]) -> str:
     """Build the block that goes between the markers."""
-    if len(posts) < CARDS:
-        raise ValueError(f"the feed has {len(posts)} posts, and the section needs at least {CARDS}")
-    lines = ['<p align="center">']
-    for index, post in enumerate(posts[:CARDS]):
-        alt = html.escape(f"{post.title} ({post.date})", quote=True)
-        lines.append(f'  <a href="{post.url}"><img src="{post.card}" alt="{alt}" width="49%"></a>')
-        if index % 2 == 1 and index < CARDS - 1:
-            lines.append("  <br>")
-    lines.append("</p>")
-    earlier = posts[CARDS : CARDS + LISTED]
-    if earlier:
-        lines.append("")
-        for post in earlier:
-            title = html.escape(post.title, quote=False).replace("[", "\\[").replace("]", "\\]")
-            lines.append(f"- [{title}]({post.url}) <sub>{post.date}</sub>")
+    if not posts:
+        raise ValueError("the feed has no posts")
+    lines = []
+    for post in posts[:LISTED]:
+        title = html.escape(post.title, quote=False).replace("[", "\\[").replace("]", "\\]")
+        lines.append(f"- [{title}]({post.url}) <sub>{post.date}</sub>")
     return "\n".join(lines)
 
 
