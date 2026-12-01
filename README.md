@@ -1,7 +1,7 @@
 <a href="https://jacquesthibodeau.com/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dusk.webp">
-    <img src="assets/banner-day.webp" alt="Jacques Thibodeau. AI alignment research. A small observatory sits among misty hills." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dusk.webp">
+    <img src="assets/header-day.webp" alt="Jacques Thibodeau. AI alignment research. A small observatory sits among misty hills." width="100%">
   </picture>
 </a>
 

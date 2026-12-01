@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuild assets/banner-day.webp and assets/banner-dusk.webp from banner.html.
+# Rebuild assets/header-day.webp and assets/header-dusk.webp from banner.html.
 # Needs Google Chrome and cwebp (brew install webp). Run from anywhere: sh banner/build.sh
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
@@ -10,7 +10,7 @@ for theme in day dusk; do
     --default-background-color=00000000 --window-size=1536,480 \
     --virtual-time-budget=3000 --screenshot="$tmp/$theme.png" \
     "file://$here/banner.html?theme=$theme" >/dev/null 2>&1
-  cwebp -quiet -q 86 -alpha_q 100 "$tmp/$theme.png" -o "$here/../assets/banner-$theme.webp"
+  cwebp -quiet -q 86 -alpha_q 100 "$tmp/$theme.png" -o "$here/../assets/header-$theme.webp"
   cp "$tmp/$theme.png" "$here/../assets/.banner-$theme.preview.png"
 done
 rm -rf "$tmp"
