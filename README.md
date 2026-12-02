@@ -12,7 +12,7 @@
   <a href="https://www.linkedin.com/in/jacques-thibodeau/">LinkedIn</a>
 </p>
 
-I work on the alignment of superintelligent AI. I'm starting a non-profit to answer one question and turn the answer into law: what, if anything, would have to be true before an AI company hands more of its own research to AI systems? I'm [looking for co-founders](https://jacquesthibodeau.com/looking-for-co-founders/), advisors and funding.
+I work on the alignment of superintelligent AI. I write about automating alignment research, what models actually know, and the strategy of getting to safe AGI.
 
 **Recent writing**
 
